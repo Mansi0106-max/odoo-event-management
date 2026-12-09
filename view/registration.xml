@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <record id="registration_form_view" model="ir.ui.view">
+        <field name="name">registration.form.view</field>
+        <field name="model">event.registration</field>
+        <field name="arch" type="xml">
+            <form string="Form view">
+                <header>
+                    <button name="action_draft" string="Set to draft" type="object"
+                        class="btn-secondary" invisible="status != 'cancelled'"/>
+
+                    <button name="action_confirm" string="Confirm" type="object"
+                        class="btn-secondary" invisible="status != 'draft'"/>
+
+                    <button name="action_inprogress" string="start event" type="object"
+                        class="btn-secondary" invisible="status != 'confirmed'" />
+
+                    <button name="action_complete" string="complete" type="object"
+                        class="btn-secondary" invisible="status != 'In Progress'"/>
+
+                    <button name="action_cancel" string="Cancel" type="object"
+                        class="btn-secondary" invisible="(status != 'draft' and status != 'confirmed')"/>
+                    <field name="status" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group string="registration Details">
+                            <field name="number" readonly="id != False"/>
+                            <field name="customer_name" domain="[('is_event_customer','=',True)]"/>
+                            <field name="event_type" />
+                            <field name="event_date" />
+                            <field name="phone" />
+                            <field name="email" />
+
+                            <!-- <field name="quantity" /> -->
+
+                            <field name="duration" />
+                            <field name="organizer" widget="many2many_tags" />
+                            <field name="confirmation_notes" />
+                            <field name="completion_notes" />
+                            <field name="notes" />
+
+                            <field name="total_amount" />
+                        </group>
+                        <notebook>
+                            <page>
+                                <field name="event_line_ids">
+                                    <list editable="bottom">
+                                        <field name="registration_id" />
+
+                                        <field name="event_item" />
+                                        <field name="description" />
+                                        <field name="duration" />
+                                        <field name="unit_price" />
+                                        <field name="quantity" />
+                                        <field name="subtotal" />
+
+
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+
+
+                    </group>
+
+                </sheet>
+
+
+            </form>
+        </field>
+    </record>
+
+
+    <!--    List View of registration Model -->
+    <record id="registration_tree_view" model="ir.ui.view">
+        <field name="name">registration.tree.view</field>
+        <field name="model">event.registration</field>
+        <field name="arch" type="xml">
+            <list string="Tree view">
+
+                <field name="number" readonly="id != False"/>
+                <field name="customer_name"  />
+                <field name="event_type" />
+                <field name="event_date" />
+                <field name="phone" />
+                <field name="email" />
+
+                <!-- <field name="quantity" /> -->
+
+                <field name="duration" />
+                <field name="organizer" widget="many2many_tags" />
+                <field name="confirmation_notes" />
+                <field name="completion_notes" />
+                <field name="notes" />
+                <field name="status" />
+                <field name="total_amount" readonly="1" />
+                <field name="event_line_ids" />
+
+
+            </list>
+        </field>
+    </record>
+
+    <!-- search view registration -->
+    <record id="view_registration_search" model="ir.ui.view">
+        <field name="name">view.registration.search</field>
+        <field name="model">event.registration</field>
+        <field name="arch" type="xml">
+            <search string="Search Records">
+
+                <!-- 1. Searchable Fields  -->
+
+                <field name="number" />
+                <field name="customer_name" />
+
+                <filter name="draft_status"
+                    string="Draft"
+                    domain="[('status', '=','draft')]" />
+                <separator />
+
+                <filter name="confirmed_status"
+                    string="Confirmed"
+                    domain="[('status', '=','confirmed')]" />
+
+                <filter name="completed_status"
+                    string="Completed"
+                    domain="[('status', '=','done')]" />
+
+                <filter name="cancel_status"
+                    string="cancel"
+                    domain="[('status', '=','cancelled')]" />
+
+
+                <!-- group by filter-->
+
+                              
+                <filter name="status_group"
+                    string="Status"
+                    context="{'group_by': 'status'}" />
+
+                   <filter name="group_event"
+                    string="event type"
+                    context="{'group_by': 'event_type'}" />
+
+                <filter name="group_date"
+                    string="event Date"
+                    context="{'group_by': 'event_date'}" />
+            </search>
+        </field>
+    </record>
+
+
+    <!--    Action of the registration Model-->
+    <record id="registration_menu_action" model="ir.actions.act_window">
+        <field name="name">registration</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">event.registration</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_registration_search" />
+    </record>
+
+
+    <menuitem name="Registration" id="registration_menu_one" parent="event_main_menu" sequence="1"
+        action="registration_menu_action" />
+
+</odoo>

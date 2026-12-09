@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <!-- form view of event -->
+    <record id="types_form_view" model="ir.ui.view">
+        <field name="name">types.form.view</field>
+        <field name="model">event.types</field>
+        <field name="arch" type="xml">
+            <form string="Form view">
+
+                <sheet>
+
+
+                    <group>
+                        <group string="Event type information">
+                            <field name="name" />
+                            <field name="event_code" />
+                            <field name="description" />
+                            <field name="event_charge" />
+                            <field name="duration" />
+                            <field name="active" />
+                         
+
+                        </group>
+                    </group>
+
+                </sheet>
+
+
+            </form>
+        </field>
+    </record>
+
+
+    <!--    List View of event Model -->
+    <record id="types_tree_view" model="ir.ui.view">
+        <field name="name">types.tree.view</field>
+        <field name="model">event.types</field>
+        <field name="arch" type="xml">
+            <list string="Tree view">
+
+                <field name="name" />
+                <field name="event_code" />
+                <field name="description" />
+                <field name="event_charge" />
+                <field name="duration" />
+                <field name="active" />
+                
+
+            </list>
+        </field>
+    </record>
+
+
+    <!--    Action of the Event Model-->
+    <record id="types_menu_action" model="ir.actions.act_window">
+        <field name="name">Event Type</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">event.types</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <menuitem name="Event Type" id="types_menu_one" parent="event_main_menu" sequence="1"
+        action="types_menu_action" />
+
+</odoo>
